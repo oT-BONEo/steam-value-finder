@@ -1,0 +1,235 @@
+/* ============================================================
+   Steam Value Finder – Theme System
+   Alle Variablen sind in jedem Theme definiert.
+   ============================================================ */
+
+/* ---------- Classic (Default) – exaktes Original-Design ---------- */
+:root,
+html[data-theme="classic"] {
+  --page-bg: #111827;
+  --panel-bg: #1f2937;
+  --panel-border: #374151;
+  --input-bg: #374151;
+  --input-border: #4b5563;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --hero-image: none;
+  --analyzer-image: none;
+}
+
+/* ---------- Afterfall ---------- */
+html[data-theme="afterfall"] {
+  --page-bg: #0a0a0a;
+  --panel-bg: #1a1714;
+  --panel-border: #3d3025;
+  --input-bg: #2d2418;
+  --input-border: #5c4a3a;
+  --text-primary: #e8ddd0;
+  --text-secondary: #9c8b7a;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --success: #65a30d;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.15);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --hero-image: image-set(url("/themes/afterfall/hero-bg.webp") type("image/webp"), url("/themes/afterfall/hero-bg.jpg") type("image/jpeg"));
+  --analyzer-image: url("/themes/afterfall/analyzer-bg.jpg");
+}
+
+/* ---------- Crystal Journey ---------- */
+html[data-theme="crystal"] {
+  --page-bg: #f0f4f8;
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: #c7d2e0;
+  --input-bg: rgba(255, 255, 255, 0.95);
+  --input-border: #94a3b8;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --hero-image: image-set(url("/themes/crystal/hero-bg.webp") type("image/webp"), url("/themes/crystal/hero-bg.jpg") type("image/jpeg"));
+  --analyzer-image: image-set(url("/themes/crystal/analyzer-bg.webp") type("image/webp"), url("/themes/crystal/analyzer-bg.jpg") type("image/jpeg"));
+}
+
+/* ---------- Verdant Survival ---------- */
+html[data-theme="verdant"] {
+  --page-bg: #0c1f14;
+  --panel-bg: #142a1a;
+  --panel-border: #2d5a32;
+  --input-bg: #1a3a22;
+  --input-border: #3a6b42;
+  --text-primary: #e2e8d8;
+  --text-secondary: #8faa88;
+  --accent: #2e8b57;
+  --accent-hover: #256f3f;
+  --success: #65a30d;
+  --warning: #ca8a04;
+  --danger: #b91c1c;
+  --danger-bg: rgba(185, 28, 28, 0.15);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --hero-image: url("/themes/verdant/hero-bg.jpg");
+  --analyzer-image: url("/themes/verdant/analyzer-bg.jpg");
+}
+
+/* ============================================================
+   Background image handling for themed pages
+   ============================================================ */
+
+/* Landing page uses hero image */
+html[data-theme="afterfall"] [data-page="landing"] .hero-bg,
+html[data-theme="crystal"] [data-page="landing"] .hero-bg,
+html[data-theme="verdant"] [data-page="landing"] .hero-bg {
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: center top;
+}
+
+/* Analyzer page uses analyzer image */
+html[data-theme="afterfall"] [data-page="analyzer"] .analyzer-bg,
+html[data-theme="crystal"] [data-page="analyzer"] .analyzer-bg,
+html[data-theme="verdant"] [data-page="analyzer"] .analyzer-bg {
+  background-image: var(--analyzer-image);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Crystal: light overlay for readability */
+html[data-theme="crystal"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(240, 244, 248, 0.75);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="crystal"] body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Afterfall: subtle fog overlay */
+html[data-theme="afterfall"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(120, 53, 15, 0.03) 30%,
+    rgba(120, 53, 15, 0.01) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="afterfall"] body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   Verdant (Jungle) – Kontrast-Layer
+   Eigene Ebenen: Hintergrundbild -> Gradient-Layer -> Inhalte
+   Landingpage und Analyzer werden getrennt behandelt.
+   ============================================================ */
+
+/* --- Landingpage: Plateau passend zu max-w-4xl (~896px) --- */
+html[data-theme="verdant"] [data-page="landing"] .hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.65) max(16px, calc(50% - 480px)),
+    rgba(0, 0, 0, 0.65) min(calc(100% - 16px), calc(50% + 480px)),
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* --- Analyzer: Plateau passend zu max-w-7xl (1280px) --- */
+html[data-theme="verdant"] [data-page="analyzer"] .analyzer-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.65) max(16px, calc(50% - 640px)),
+    rgba(0, 0, 0, 0.65) min(calc(100% - 16px), calc(50% + 640px)),
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Inhalte liegen über dem Gradient-Layer */
+html[data-theme="verdant"] body {
+  position: relative;
+  z-index: 0;
+}
+
+/* Tablet: Plateau breiter für Lesbarkeit, aber Verlauf erhalten */
+@media (max-width: 1024px) {
+  html[data-theme="verdant"] [data-page="landing"] .hero-bg::after {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.65) max(8px, calc(50% - 520px)),
+      rgba(0, 0, 0, 0.65) min(calc(100% - 8px), calc(50% + 520px)),
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+  html[data-theme="verdant"] [data-page="analyzer"] .analyzer-bg::after {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.65) max(8px, calc(50% - 520px)),
+      rgba(0, 0, 0, 0.65) min(calc(100% - 8px), calc(50% + 520px)),
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* Smartphone: Verlauf zu schmalen transparenten Raendern, nie flache Vollflaeche */
+@media (max-width: 640px) {
+  html[data-theme="verdant"] [data-page="landing"] .hero-bg::after,
+  html[data-theme="verdant"] [data-page="analyzer"] .analyzer-bg::after {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.65) 4%,
+      rgba(0, 0, 0, 0.65) 96%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* ============================================================
+   Reduced motion – disable decorative overlays
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="afterfall"] body::before,
+  html[data-theme="crystal"] body::before,
+  html[data-theme="verdant"] body::before {
+    animation: none !important;
+  }
+}
