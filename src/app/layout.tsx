@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "@/styles/themes.css";
 import { ThemeRoot } from "@/components/theme/ThemeRoot";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Steam Value Finder - Finde das naechste Spiel, das seinen Preis wert ist.",
@@ -44,6 +45,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[var(--page-bg)] text-[var(--text-primary)]">
         <ThemeRoot>{children}</ThemeRoot>
+        <Analytics />
       </body>
     </html>
   );
